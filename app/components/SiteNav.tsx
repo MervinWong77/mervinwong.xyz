@@ -8,7 +8,7 @@ export function SiteNav() {
 
   return (
     <nav aria-label="On this page">
-      <ul className="flex flex-wrap items-center gap-x-7 gap-y-1">
+      <ul className="flex flex-wrap items-center gap-x-7 gap-y-0">
         {sections.map((section) => (
           <li key={section.id}>
             <a

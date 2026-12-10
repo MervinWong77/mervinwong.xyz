@@ -1,9 +1,9 @@
-import { section, support } from "./ui"
+import { support } from "./ui"
 
 export function Footer() {
   return (
-    <footer className={`${section} border-t border-stone-200 pt-8 pb-10`}>
-      <p data-keep-clear className={`${support} mx-auto w-fit text-center`}>
+    <footer className="mt-16 border-t border-stone-200 py-8 md:mt-24">
+      <p data-keep-clear className={support}>
         © {new Date().getFullYear()} Mervin Wong · Made with care
       </p>
     </footer>

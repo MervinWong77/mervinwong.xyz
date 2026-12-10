@@ -84,7 +84,7 @@ export function CinematicLandscapeVideo() {
     <section
       id="life-in-motion"
       ref={sectionRef}
-      className="mt-16 scroll-mt-8 md:mt-20"
+      className="mt-12 scroll-mt-8 md:mt-16"
       aria-labelledby="yunnan-video-caption"
     >
       <div
@@ -94,8 +94,8 @@ export function CinematicLandscapeVideo() {
             : "translate-y-8 opacity-0"
         }`}
       >
-        <div data-keep-clear className="group relative mx-auto max-w-[min(100%,72rem)]">
-          <div className="relative overflow-hidden rounded-2xl bg-stone-200/60 shadow-[0_24px_70px_-20px_rgba(28,25,23,0.14)] ring-1 ring-stone-200/90 transition duration-700 ease-out will-change-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:shadow-[0_32px_80px_-24px_rgba(28,25,23,0.18)] md:rounded-[1.75rem]">
+        <div data-keep-clear className="group relative w-full">
+          <div className="relative overflow-hidden rounded-2xl bg-stone-200/60 shadow-[0_18px_40px_-28px_rgba(28,25,23,0.45)] ring-1 ring-stone-200/90 md:rounded-[1.75rem]">
             <div className="aspect-video w-full sm:aspect-[21/9]">
               <video
                 ref={videoRef}
@@ -127,7 +127,7 @@ export function CinematicLandscapeVideo() {
 
           <p
             id="yunnan-video-caption"
-            className={`${caption} mt-5 block text-center md:mt-6`}
+            className={`${caption} mt-4 block md:mt-5`}
             style={{
               fontFamily: "var(--font-fraunces), ui-serif, Georgia, serif",
             }}

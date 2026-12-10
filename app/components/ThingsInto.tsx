@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { interests } from "../content/site"
-import { display, section, sectionTitle, support } from "./ui"
+import { projectTitle, section, sectionTitle, support } from "./ui"
 
 export function ThingsInto() {
   const [lead, ...rest] = interests
@@ -20,18 +20,16 @@ export function ThingsInto() {
             alt=""
             width={160}
             height={160}
-            className="size-24 shrink-0 object-contain sm:size-28"
+            className="size-20 shrink-0 object-contain sm:size-24"
           />
           <div className="max-w-xl">
-            <h3 className={`${display} text-[1.85rem] font-medium leading-tight tracking-[-0.02em] text-stone-950 md:text-[2.15rem]`}>
-              {lead.title}
-            </h3>
-            <p className="mt-3 text-lg leading-relaxed text-stone-700">
+            <h3 className={projectTitle}>{lead.title}</h3>
+            <p className="mt-2 text-lg leading-relaxed text-stone-700">
               {lead.description}
             </p>
           </div>
         </article>
-        <div className="mt-10 grid gap-x-12 gap-y-10 border-t border-stone-200 pt-8 sm:grid-cols-2">
+        <div className="mt-8 grid gap-x-14 gap-y-8 border-t border-stone-200 pt-8 sm:grid-cols-2">
           {rest.map((item) => (
             <article
               key={item.title}
@@ -43,13 +41,11 @@ export function ThingsInto() {
                 alt=""
                 width={96}
                 height={96}
-                className="mt-1 size-14 shrink-0 object-contain"
+                className="mt-0.5 size-12 shrink-0 object-contain"
               />
               <div>
-                <h3 className={`${display} text-[1.45rem] font-medium leading-tight tracking-[-0.02em] text-stone-950`}>
-                  {item.title}
-                </h3>
-                <p className={`${support} mt-2 max-w-sm`}>{item.description}</p>
+                <h3 className={projectTitle}>{item.title}</h3>
+                <p className={`${support} mt-2`}>{item.description}</p>
               </div>
             </article>
           ))}

@@ -32,19 +32,7 @@ type Box = {
   bottom: number;
 };
 
-const DOCK_METRICS: Metrics = { w: 72, h: 78, bubbleW: 168, bubbleH: 58 };
-
-function laneMetrics(laneWidth: number): Metrics | null {
-  if (laneWidth < 96) return null;
-  const bubbleW = Math.min(176, Math.floor(laneWidth));
-  const w = Math.min(148, Math.max(84, bubbleW - 8));
-  return {
-    w,
-    h: Math.round(w * 1.36),
-    bubbleW,
-    bubbleH: bubbleW < 140 ? 74 : 62,
-  };
-}
+const DOCK_METRICS: Metrics = { w: 56, h: 62, bubbleW: 156, bubbleH: 52 };
 
 function footprint(pose: Pose, m: Metrics): Box {
   let left = pose.x;
@@ -111,37 +99,6 @@ function dockRect() {
   const dock = document.querySelector("[data-wander-dock]")?.getBoundingClientRect();
   if (!dock || dock.width < 140 || dock.height < 72) return null;
   return dock;
-}
-
-function collectMarginPoses(column: DOMRect, floor: number, blocks: DOMRect[]) {
-  const vw = window.innerWidth;
-  const lanes = [
-    { left: 10, right: column.left - 8 },
-    { left: column.right + 8, right: vw - 10 },
-  ];
-  const laneWidth = Math.max(...lanes.map((lane) => lane.right - lane.left));
-  const metrics = laneMetrics(laneWidth);
-  if (!metrics) return { metrics: null, poses: [] as Pose[] };
-
-  const poses: Pose[] = [];
-  const ys: number[] = [];
-  for (let y = 18; y <= floor - metrics.h - 12; y += 92) ys.push(y);
-
-  for (const lane of lanes) {
-    const width = lane.right - lane.left;
-    const footW = Math.max(metrics.w, metrics.bubbleW);
-    if (width < footW) continue;
-    const x = lane.left + (width - footW) / 2 + (footW - metrics.w) / 2;
-    for (const y of ys) {
-      const pose = { x, y, bubble: "above" as const };
-      const box = footprint(pose, metrics);
-      if (!inViewport(box, vw, floor) || !outsideColumn(box, column)) continue;
-      if (hits(box, blocks, 6)) continue;
-      poses.push(pose);
-    }
-  }
-
-  return { metrics, poses };
 }
 
 function collectDockPoses(dock: DOMRect) {
@@ -273,28 +230,22 @@ export function WanderingSwordsman() {
     };
 
     const scene = () => {
-      const column = columnRect();
       const floor = musicFloor();
       const blocks = keepClearRects();
       const dock = dockRect();
-      const margin = column ? collectMarginPoses(column, floor, blocks) : null;
+      const dockPoses = dock ? collectDockPoses(dock) : [];
 
-      if (margin?.metrics && margin.poses.length) {
+      if (dockPoses.length) {
         return {
-          metrics: margin.metrics,
-          poses: margin.poses,
+          metrics: DOCK_METRICS,
+          poses: [dockPoses[0]],
           floor,
           blocks,
-          docked: false,
+          docked: true,
         };
       }
 
-      const dockPoses = dock ? collectDockPoses(dock) : [];
-      if (dockPoses.length) {
-        return { metrics: DOCK_METRICS, poses: dockPoses, floor, blocks, docked: true };
-      }
-
-      return { metrics: currentMetrics, poses: [] as Pose[], floor, blocks, docked: false };
+      return { metrics: currentMetrics, poses: [] as Pose[], floor, blocks, docked: true };
     };
 
     let speakTimer = 0;
@@ -371,6 +322,7 @@ export function WanderingSwordsman() {
       idleTimer = window.setTimeout(() => {
         if (cancelled || reduceMotion || !pose) return;
         const snapshot = scene();
+        if (snapshot.poses.length < 2) return;
         const next = pickPose(snapshot.poses, pose);
         if (!next) {
           show(0);

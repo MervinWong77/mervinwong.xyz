@@ -6,6 +6,7 @@ import { Experiment } from "./components/Experiment";
 import { Footer } from "./components/Footer";
 import { GradientBackdrop } from "./components/GradientBackdrop";
 import { Hero } from "./components/Hero";
+import { HowIWork } from "./components/HowIWork";
 import { InteractiveSpot } from "./components/InteractiveSpot";
 import { MusicPlayer } from "./components/MusicPlayer";
 import { SelectedWork } from "./components/SelectedWork";
@@ -63,10 +64,11 @@ export default function Home() {
       />
       <GradientBackdrop />
       <div data-scroll-root className="relative min-h-0 overflow-y-auto scroll-smooth">
-        <main className="relative mx-auto max-w-5xl px-5 sm:px-8">
+        <main className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
           <Hero />
           <CinematicLandscapeVideo />
           <About />
+          <HowIWork />
           <Experience />
           <SelectedWork />
           <Experiment />
@@ -79,10 +81,10 @@ export default function Home() {
       <WanderingSwordsman />
       <div
         data-music-bar
-        className="relative z-40 flex flex-col items-end gap-1 px-3 py-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-5 xl:justify-end xl:px-6"
+        className="relative z-40 flex flex-col gap-1 px-4 py-2 sm:flex-row sm:items-end sm:justify-between sm:px-6"
       >
         <div
-          className="relative h-24 w-full sm:min-w-0 sm:flex-1 xl:hidden"
+          className="relative h-24 w-full sm:w-80"
           data-wander-dock=""
         />
         <MusicPlayer />

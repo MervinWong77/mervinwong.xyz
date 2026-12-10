@@ -1,4 +1,4 @@
-import { btnSecondary, iconGlyph, prose, section, sectionTitle, textLink } from "./ui";
+import { btnSecondary, iconGlyph, prose, section, sectionTitle } from "./ui";
 
 function IconInstagram({ className }: { className?: string }) {
   return (
@@ -67,17 +67,9 @@ export function SocialLinks() {
       <h2 id="social-heading" className={sectionTitle}>
         Connect
       </h2>
-      <p className={`${prose} mt-6`}>
-        Say hello — I&apos;d love to connect. For work,{" "}
-        <a
-          href={linkedIn.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={textLink}
-        >
-          LinkedIn
-        </a>{" "}
-        is the best place to find me.
+      <p className={`${prose} mt-8 max-w-xl`}>
+        Say hello — I&apos;d love to connect. Open to new opportunities,
+        interesting projects and meaningful collaborations.
       </p>
       <ul className="mt-7 flex flex-wrap gap-3">
         <li>

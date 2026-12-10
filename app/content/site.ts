@@ -25,10 +25,68 @@ export type PageSection = {
 export const experience: ExperienceRole[] = []
 
 /**
- * Confirmed project notes only. Leave this empty until confidentiality
- * and wording are reviewed. The homepage hides the section while it is empty.
+ * Short, confirmed project lines only. Do not add outcomes, metrics,
+ * or responsibilities that were not supplied.
  */
-export const selectedWork: SelectedWork[] = []
+export const selectedWork: SelectedWork[] = [
+  {
+    id: "wecloud",
+    name: "WeCloud 2.0",
+    context: "System migration · Business workflows · Digital solutions",
+    summary: "",
+  },
+  {
+    id: "havahr",
+    name: "HavaHR",
+    context: "HR technology · Product development",
+    summary: "",
+  },
+  {
+    id: "other-projects",
+    name: "Other Business & Digital Projects",
+    context: "Digital operations · Business integration",
+    summary: "",
+  },
+]
+
+export const howIWork = {
+  id: "how-i-work",
+  label: "How I work",
+  intro:
+    "A few things that shape the way I approach work and collaboration.",
+  skills: [
+    {
+      title: "Communication",
+      description:
+        "Connecting people, aligning expectations and keeping everyone on the same page.",
+    },
+    {
+      title: "Problem Solving",
+      description:
+        "Breaking down complex challenges into practical solutions.",
+    },
+    {
+      title: "Coordination",
+      description:
+        "Bringing different teams and stakeholders together to move things forward.",
+    },
+    {
+      title: "Adaptability",
+      description:
+        "Adjusting to changing priorities, different people and new challenges.",
+    },
+    {
+      title: "Organisation",
+      description:
+        "Making workflows, information and tasks easier to manage.",
+    },
+    {
+      title: "Client Relations",
+      description:
+        "Understanding client needs and building productive working relationships.",
+    },
+  ],
+} as const
 
 export const interests = [
   {
@@ -91,7 +149,7 @@ export const socialLinks = [
 ] as const
 
 export const pageTitle =
-  "Mervin Wong · Project management, business operations, digital solutions"
+  "Mervin Wong · Project Management, Business Operations, Digital Solutions"
 
 export const pageDescription =
   "Mervin Wong works across project management, business operations, and digital solutions. This is also a personal space for travel, plants, food, and quiet experiments."
@@ -100,7 +158,7 @@ export const shareImage = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Mervin Wong. Project management, business operations, and digital solutions.",
+  alt: "Mervin Wong. Project Management, Business Operations, and Digital Solutions.",
 } as const
 
 /** Live site redirects the apex host to www. Keep canonical URLs on www. */
@@ -121,6 +179,7 @@ export function navigationSections(): PageSection[] {
   const sections: PageSection[] = [
     { id: "life-in-motion", label: "Life in Motion" },
     { id: "about", label: "About" },
+    { id: howIWork.id, label: howIWork.label },
   ]
 
   if (experience.length > 0) {

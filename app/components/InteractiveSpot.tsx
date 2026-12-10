@@ -99,8 +99,8 @@ export function InteractiveSpot() {
         A little corner
       </h2>
 
-      <div data-keep-clear className="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
-        <div className="relative min-h-[205px] overflow-hidden rounded-2xl border border-stone-200/70 bg-white/70 p-6 shadow-sm ring-1 ring-stone-100/80 backdrop-blur-sm transition hover:shadow-md">
+      <div data-keep-clear className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
+        <div className="relative min-h-[205px] overflow-hidden rounded-2xl border border-stone-200/80 bg-white/50 p-6">
           <div className="flex items-start justify-between gap-3">
             <p className={label}>What&apos;s on my mind</p>
 
@@ -132,10 +132,10 @@ export function InteractiveSpot() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-stone-200/70 bg-gradient-to-br from-white/90 to-stone-50/80 p-6 shadow-sm ring-1 ring-orange-100/40 backdrop-blur-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="rounded-2xl border border-stone-200/80 bg-white/50 p-6">
           <p className={`${label} flex items-center gap-2`}>
             <Sparkle
-              className="h-3.5 w-3.5 text-amber-500"
+              className="h-3.5 w-3.5 text-stone-500"
               aria-hidden
             />
             Currently exploring
@@ -145,10 +145,9 @@ export function InteractiveSpot() {
             {exploring.map((item) => (
               <li
                 key={item}
-                className="group flex items-center gap-2 text-stone-700 transition hover:text-stone-900"
+                className="flex items-center gap-2.5 text-stone-700"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-amber-400 to-rose-400 opacity-70 transition group-hover:scale-125 group-hover:opacity-100" />
-
+                <span className="h-1 w-1 shrink-0 rounded-full bg-stone-400" />
                 <span className="text-sm leading-snug md:text-base">
                   {item}
                 </span>
