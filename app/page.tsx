@@ -84,7 +84,7 @@ export default function Home() {
         className="relative z-40 flex flex-col gap-1 px-4 py-2 sm:flex-row sm:items-end sm:justify-between sm:px-6"
       >
         <div
-          className="relative h-24 w-full sm:w-80"
+          className="relative h-24 w-full sm:w-[28rem]"
           data-wander-dock=""
         />
         <MusicPlayer />

@@ -32,7 +32,12 @@ type Box = {
   bottom: number;
 };
 
-const DOCK_METRICS: Metrics = { w: 56, h: 62, bubbleW: 156, bubbleH: 52 };
+const DOCK_METRICS: Metrics = { w: 148, h: 201, bubbleW: 176, bubbleH: 64 };
+const NARROW_DOCK_METRICS: Metrics = { w: 120, h: 150, bubbleW: 160, bubbleH: 58 };
+
+function dockMetrics() {
+  return window.innerWidth < 640 ? NARROW_DOCK_METRICS : DOCK_METRICS;
+}
 
 function footprint(pose: Pose, m: Metrics): Box {
   let left = pose.x;
@@ -102,30 +107,20 @@ function dockRect() {
 }
 
 function collectDockPoses(dock: DOMRect) {
-  const m = DOCK_METRICS;
-  const y = Math.round(dock.bottom - m.h);
-  const travel = dock.width - m.w - m.bubbleW - 20;
-  if (travel < 0) return [];
-
-  const steps = Math.max(1, Math.min(5, Math.floor(travel / 28)));
-  const poses: Pose[] = [];
-
-  for (let i = 0; i <= steps; i += 1) {
-    const pose = {
-      x: Math.round(dock.left + 6 + (travel * i) / steps),
-      y,
-      bubble: "right" as const,
-    };
-    const box = footprint(pose, m);
-    const inside =
-      box.left >= dock.left - 1 &&
-      box.right <= dock.right + 1 &&
-      box.top >= dock.top - 1 &&
-      box.bottom <= dock.bottom + 2;
-    if (inside) poses.push(pose);
+  const m = dockMetrics();
+  const pose: Pose = {
+    x: Math.round(dock.left + 4),
+    y: Math.round(dock.bottom - m.h),
+    bubble: "right",
+  };
+  const column = columnRect();
+  const bubbleRight = pose.x + m.w + 12 + m.bubbleW;
+  const narrow = window.innerWidth < 640;
+  const crossesCopy = !narrow && column ? bubbleRight > column.left - 12 : false;
+  if (crossesCopy || bubbleRight > Math.min(dock.right, window.innerWidth) - 8) {
+    pose.bubble = "above";
   }
-
-  return poses;
+  return [pose];
 }
 
 function pickPose(options: Pose[], from: Pose | null) {
@@ -237,7 +232,7 @@ export function WanderingSwordsman() {
 
       if (dockPoses.length) {
         return {
-          metrics: DOCK_METRICS,
+          metrics: dockMetrics(),
           poses: [dockPoses[0]],
           floor,
           blocks,
@@ -322,7 +317,11 @@ export function WanderingSwordsman() {
       idleTimer = window.setTimeout(() => {
         if (cancelled || reduceMotion || !pose) return;
         const snapshot = scene();
-        if (snapshot.poses.length < 2) return;
+        if (snapshot.poses.length < 2) {
+          speak(0.85);
+          armIdle();
+          return;
+        }
         const next = pickPose(snapshot.poses, pose);
         if (!next) {
           show(0);
@@ -357,6 +356,13 @@ export function WanderingSwordsman() {
     const onShift = () => {
       if (walking) return;
       const snapshot = scene();
+      if (
+        snapshot.metrics.w !== currentMetrics.w ||
+        snapshot.metrics.h !== currentMetrics.h
+      ) {
+        settle(false);
+        return;
+      }
       if (!pose) {
         settle(false);
         return;
@@ -366,10 +372,10 @@ export function WanderingSwordsman() {
       const dock = dockRect();
       const blocked = snapshot.docked
         ? !dock ||
-          box.left < dock.left - 2 ||
-          box.right > dock.right + 2 ||
-          box.top < dock.top - 2 ||
-          box.bottom > dock.bottom + 4
+          box.left < dock.left - 12 ||
+          box.right > window.innerWidth - 8 ||
+          box.bottom < dock.top ||
+          box.bottom > dock.bottom + 12
         : !inViewport(box, window.innerWidth, snapshot.floor) ||
           hits(box, snapshot.blocks, 8) ||
           (column ? !outsideColumn(box, column) : false);
@@ -454,7 +460,7 @@ export function WanderingSwordsman() {
             priority={false}
             className="object-contain object-bottom drop-shadow-[0_20px_30px_rgba(73,59,51,0.15)]"
           />
-          <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#fbfaf9] via-[#fbfaf9]/55 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-[#fbfaf9] via-[#fbfaf9]/40 to-transparent" />
         </div>
         <div
           className={`absolute rounded-2xl border border-stone-200/85 bg-white/92 px-3 py-2 text-[11px] leading-relaxed text-stone-700 shadow-[0_14px_28px_-18px_rgba(28,25,23,0.32)] transition-opacity duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:text-xs ${
