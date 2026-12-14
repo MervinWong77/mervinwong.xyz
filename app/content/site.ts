@@ -25,27 +25,29 @@ export type PageSection = {
 export const experience: ExperienceRole[] = []
 
 /**
- * Short, confirmed project lines only. Do not add outcomes, metrics,
- * or responsibilities that were not supplied.
+ * Short, confirmed project lines only. Involvement sentences stay factual
+ * and editable. Do not add outcomes, metrics, or responsibilities that
+ * were not supplied.
  */
 export const selectedWork: SelectedWork[] = [
   {
     id: "wecloud",
     name: "WeCloud 2.0",
     context: "System migration · Business workflows · Digital solutions",
-    summary: "",
+    summary:
+      "I was involved in system migration, business workflows, and digital solutions.",
   },
   {
     id: "havahr",
     name: "HavaHR",
     context: "HR technology · Product development",
-    summary: "",
+    summary: "I was involved in HR technology and product development.",
   },
   {
     id: "other-projects",
     name: "Other Business & Digital Projects",
     context: "Digital operations · Business integration",
-    summary: "",
+    summary: "I was involved in digital operations and business integration.",
   },
 ]
 
