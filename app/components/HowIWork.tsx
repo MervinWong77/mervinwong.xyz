@@ -19,7 +19,7 @@ export function HowIWork() {
           {howIWork.skills.map((skill, index) => (
             <li
               key={skill.title}
-              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-foreground/15 py-4 md:grid-cols-[3.5rem_minmax(13rem,18rem)_minmax(0,1fr)] md:items-baseline md:gap-x-8 md:gap-y-1"
+              className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-b border-foreground/15 py-4 md:grid-cols-[3.5rem_minmax(13rem,21.25rem)_minmax(0,1fr)] md:items-baseline md:gap-x-6 md:gap-y-1"
             >
               <span
                 className={`${display} text-lg tabular-nums text-accent md:text-xl`}

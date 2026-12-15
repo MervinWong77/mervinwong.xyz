@@ -1,6 +1,24 @@
 import { selectedWork } from "../content/site"
 import { display, frame, prose, projectTitle, sectionTitle, support } from "./ui"
 
+function ContextLine({ context }: { context: string }) {
+  const parts = context.split(" · ")
+
+  return (
+    <p className={`${support} mt-2 text-balance`}>
+      {parts.map((part, index) => (
+        <span key={part}>
+          {index > 0 ? " " : null}
+          <span className="whitespace-nowrap">
+            {part}
+            {index < parts.length - 1 ? " ·" : ""}
+          </span>
+        </span>
+      ))}
+    </p>
+  )
+}
+
 function Paragraphs({ summary }: { summary: string }) {
   return summary.split("\n\n").map((paragraph, index) => (
     <p
@@ -44,7 +62,7 @@ export function SelectedWork() {
                     <h3 className={index === 1 ? `${projectTitle} italic` : projectTitle}>
                       {project.name}
                     </h3>
-                    <p className={`${support} mt-2 text-balance`}>{project.context}</p>
+                    <ContextLine context={project.context} />
                   </div>
                   <div className="col-start-2 max-w-[66ch] space-y-4 md:col-start-3">
                     <Paragraphs summary={project.summary} />

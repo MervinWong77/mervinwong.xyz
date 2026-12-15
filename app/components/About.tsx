@@ -3,7 +3,7 @@ import { display, frame, prose, section, sectionTitle } from "./ui"
 export function About() {
   return (
     <section id="about" className={section} aria-labelledby="about-heading">
-      <div className={frame}>
+      <div className={`${frame} @container`}>
         <h2 id="about-heading" className={sectionTitle}>
           About
         </h2>
@@ -35,10 +35,9 @@ export function About() {
         </div>
         <p
           data-keep-clear
-          className={`${display} mt-8 flex items-baseline justify-between gap-x-6 pb-1 text-[clamp(1.2rem,4.4vw,2.6rem)] font-medium italic leading-none tracking-[-0.03em] whitespace-nowrap text-foreground`}
+          className={`${display} mt-8 whitespace-nowrap pb-1 text-[clamp(1.35rem,4.1cqi,2.6rem)] font-medium italic leading-none tracking-[-0.03em] text-foreground`}
         >
-          <span>Always curious.</span>
-          <span className="text-accent">Keep exploring.</span>
+          Always curious. <span className="text-accent">Keep exploring.</span>
         </p>
       </div>
     </section>

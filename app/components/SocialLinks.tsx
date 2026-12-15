@@ -99,8 +99,10 @@ export function SocialLinks() {
         <p
           className={`${display} mt-6 max-w-[14em] text-balance text-[2.05rem] font-medium leading-[1.18] tracking-[-0.03em] text-foreground md:max-w-[24em] md:text-[2.7rem]`}
         >
-          Say hello — I&apos;d love to connect. Open to new opportunities,
-          interesting projects and meaningful collaborations.
+          Say hello — I&apos;d love to connect.
+          <br />
+          Open to new opportunities, interesting projects and meaningful
+          collaborations.
         </p>
         <ul className="mt-8 flex flex-col border-t border-foreground/15 sm:flex-row sm:flex-wrap sm:gap-x-8">
           <li>

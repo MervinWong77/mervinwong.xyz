@@ -34,8 +34,8 @@ export const selectedWork: SelectedWork[] = [
     id: "wecloud",
     name: "WeCloud 2.0",
     context:
-      "Multi-Brand System Migration · Business Integration · Project Coordination",
-    summary: `Coordinated the migration from WC1.0 to WC2.0, bringing multiple brands and outlets into one system and workflow.
+      "Emax Beaute International · Beauté Library, B+ Clinic, Curvena",
+    summary: `Coordinated the migration from WC1.0 to WC2.0, bringing these brands and their outlets into one system and workflow.
 
 Brought business and technical teams together to gather requirements, read the existing operations, identify workflow improvements and write the development tickets. Kept stakeholders aligned, tracked progress and tested features against the business need through the migration.
 
