@@ -169,8 +169,8 @@ export function MusicPlayer() {
         <div id={PLAYER_MOUNT_ID} />
       </div>
 
-      <div className="pointer-events-none">
-        <div data-keep-clear className="pointer-events-auto flex items-center gap-1 rounded-md border border-line bg-ivory p-1">
+      <div className="pointer-events-none w-fit shrink-0">
+        <div data-keep-clear className="pointer-events-auto flex w-fit items-center gap-1 rounded-md border border-line bg-ivory p-1">
           <button
             type="button"
             disabled={!playerReady}

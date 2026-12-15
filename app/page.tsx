@@ -84,10 +84,10 @@ export default function Home() {
       <WanderingSwordsman />
       <div
         data-music-bar
-        className="relative z-40 flex flex-col gap-1 border-t border-line bg-background px-4 py-2 sm:flex-row sm:items-end sm:justify-between sm:px-6"
+        className="relative z-40 flex items-end justify-start border-t border-line bg-background px-4 py-2 sm:justify-between sm:px-6"
       >
         <div
-          className="relative h-24 w-full sm:w-[28rem]"
+          className="pointer-events-none absolute right-4 bottom-0 h-24 w-44 sm:pointer-events-auto sm:static sm:h-24 sm:w-[28rem]"
           data-wander-dock=""
         />
         <MusicPlayer />
