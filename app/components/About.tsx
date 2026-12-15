@@ -20,7 +20,7 @@ export function About() {
               className={`${display} mt-8 pb-2 text-[2.2rem] font-medium italic leading-[1.18] tracking-[-0.03em] text-foreground md:text-[2.75rem]`}
             >
               Always curious.
-              <span className="mt-1 block text-accent">Still learning.</span>
+              <span className="mt-1 block text-accent">Keep exploring.</span>
             </p>
           </div>
           <div data-keep-clear className={`${prose} space-y-5`}>

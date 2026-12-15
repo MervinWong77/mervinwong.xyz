@@ -97,7 +97,7 @@ export function SocialLinks() {
           Connect
         </h2>
         <p
-          className={`${display} mt-6 max-w-[14em] text-[2.05rem] font-medium leading-[1.18] tracking-[-0.03em] text-foreground md:text-[2.7rem]`}
+          className={`${display} mt-6 max-w-[14em] text-balance text-[2.05rem] font-medium leading-[1.18] tracking-[-0.03em] text-foreground md:max-w-[24em] md:text-[2.7rem]`}
         >
           Say hello — I&apos;d love to connect. Open to new opportunities,
           interesting projects and meaningful collaborations.
@@ -131,7 +131,7 @@ export function SocialLinks() {
         <a
           href="mailto:hello@mervinwong.xyz"
           aria-label="Email Me at hello@mervinwong.xyz"
-          className={`${display} mt-8 inline-flex min-h-11 items-center gap-3 text-[1.65rem] tracking-[-0.02em] text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[0.18em] transition-[color,text-decoration-color] duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground md:text-[2rem]`}
+          className={`${display} mt-2 inline-flex min-h-11 items-center gap-3 text-[1.65rem] tracking-[-0.02em] text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[0.18em] transition-[color,text-decoration-color] duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground md:text-[2rem]`}
         >
           <IconEmail className="size-5 shrink-0" />
           hello@mervinwong.xyz
