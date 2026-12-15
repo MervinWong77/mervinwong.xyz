@@ -20,13 +20,13 @@ export function Hero() {
         Skip to about
       </a>
       <div className={`${frame} flex flex-1 flex-col`}>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-3 sm:gap-x-5 sm:pb-4 lg:flex-nowrap lg:justify-between lg:gap-x-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-3 sm:gap-x-5 sm:pb-4 lg:flex-nowrap lg:items-end lg:justify-between lg:gap-x-10 lg:pb-0">
           <SiteNav />
           <a
             href="https://wa.me/60164457335"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btnPrimary} shrink-0`}
+            className={`${btnPrimary} shrink-0 lg:mb-3`}
           >
             <IconWhatsApp className={iconGlyph} />
             WhatsApp me

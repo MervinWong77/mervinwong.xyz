@@ -31,7 +31,7 @@ export const btnSecondary = `${btn} border border-line bg-transparent text-foreg
 
 export const btnIcon = `inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-ivory text-foreground ${press} hover:border-foreground/30 hover:bg-background disabled:cursor-not-allowed disabled:opacity-40 ${focus}`
 
-export const navLink = `inline-flex min-h-11 items-center text-[0.92rem] font-medium whitespace-nowrap text-foreground underline decoration-transparent decoration-1 underline-offset-[0.32em] transition-[color,text-decoration-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-accent hover:decoration-accent focus-visible:decoration-accent ${focus}`
+export const navLink = `inline-flex min-h-11 items-center text-[0.92rem] font-medium whitespace-nowrap text-foreground underline decoration-transparent decoration-1 underline-offset-[0.32em] transition-[color,text-decoration-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-accent hover:decoration-accent focus-visible:decoration-accent lg:min-h-0 lg:pb-3 lg:pt-1 ${focus}`
 
 export const textLink = `font-medium text-foreground underline decoration-accent/45 decoration-[1.5px] underline-offset-[0.28em] transition-[color,text-decoration-color] duration-150 hover:text-accent hover:decoration-accent ${focus}`
 

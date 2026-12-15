@@ -62,7 +62,7 @@ export default function Home() {
         }}
       />
       <GradientBackdrop />
-      <div data-scroll-root className="relative min-h-0 overflow-x-clip overflow-y-auto scroll-smooth">
+      <div data-scroll-root className="relative z-10 min-h-0 overflow-x-clip overflow-y-auto scroll-smooth">
         <main className="relative">
           <div
             data-content-column

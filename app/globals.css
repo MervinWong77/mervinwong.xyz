@@ -108,7 +108,8 @@ body {
   .animate-fade-up,
   .animate-quote-in,
   .animate-swordsman-float,
-  .animate-corner-pixel-float {
+  .animate-corner-pixel-float,
+  .paper-drift {
     animation: none !important;
     opacity: 1 !important;
     filter: none !important;
