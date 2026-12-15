@@ -18,7 +18,7 @@ export function Hero() {
             href="https://wa.me/60164457335"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${btnSecondary} ml-auto shrink-0 lg:ml-0`}
+            className={`${btnSecondary} shrink-0`}
           >
             WhatsApp me
           </a>
