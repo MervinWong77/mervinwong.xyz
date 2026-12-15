@@ -4,7 +4,11 @@ import { Pause, Play } from "lucide-react";
 import { btnIcon, caption, iconGlyph } from "./ui";
 import { useEffect, useRef, useState } from "react";
 
-export function CinematicLandscapeVideo() {
+export function CinematicLandscapeVideo({
+  className = "",
+}: {
+  className?: string;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
@@ -84,38 +88,30 @@ export function CinematicLandscapeVideo() {
     <section
       id="life-in-motion"
       ref={sectionRef}
-      className="mt-12 scroll-mt-8 md:mt-16"
+      className={`scroll-mt-8 min-w-0 max-w-full ${className}`}
       aria-labelledby="yunnan-video-caption"
     >
-      <div
-        className={`yunnan-reveal transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          revealed || reduceMotion
-            ? "translate-y-0 opacity-100"
-            : "translate-y-8 opacity-0"
-        }`}
-      >
-        <div data-keep-clear className="group relative w-full">
-          <div className="relative overflow-hidden rounded-2xl bg-stone-200/60 shadow-[0_18px_40px_-28px_rgba(28,25,23,0.45)] ring-1 ring-stone-200/90 md:rounded-[1.75rem]">
-            <div className="aspect-video w-full sm:aspect-[21/9]">
-              <video
-                ref={videoRef}
-                className="h-full w-full object-cover"
-                poster="/videos/yunnan-still.jpg"
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Moments from Yunnan, China"
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-              />
-            </div>
+      <figure data-keep-clear className="w-full min-w-0 max-w-full">
+        <div className="box-border w-full max-w-full border border-line bg-beige p-2 sm:p-3">
+          <div className="relative aspect-video w-full max-w-full overflow-hidden bg-foreground/10">
+            <video
+              ref={videoRef}
+              className="absolute inset-0 h-full w-full object-contain"
+              poster="/videos/yunnan-still.jpg"
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-label="Moments from Yunnan, China"
+              onPlay={() => setPlaying(true)}
+              onPause={() => setPlaying(false)}
+            />
             <button
               type="button"
               onClick={togglePlayback}
               aria-pressed={playing}
               aria-label={playing ? "Pause film" : "Play film"}
-              className={`${btnIcon} absolute bottom-3 right-3 bg-white/95`}
+              className={`${btnIcon} absolute bottom-3 right-3`}
             >
               {playing ? (
                 <Pause className={iconGlyph} strokeWidth={1.75} aria-hidden />
@@ -124,18 +120,14 @@ export function CinematicLandscapeVideo() {
               )}
             </button>
           </div>
-
-          <p
-            id="yunnan-video-caption"
-            className={`${caption} mt-4 block md:mt-5`}
-            style={{
-              fontFamily: "var(--font-fraunces), ui-serif, Georgia, serif",
-            }}
-          >
-            Moments from Yunnan, China.
-          </p>
         </div>
-      </div>
+        <figcaption
+          id="yunnan-video-caption"
+          className={`${caption} mt-3 block md:mt-4`}
+        >
+          Moments from Yunnan, China.
+        </figcaption>
+      </figure>
     </section>
   );
 }

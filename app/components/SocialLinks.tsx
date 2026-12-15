@@ -1,7 +1,7 @@
 import {
-  btnSecondary,
+  display,
+  frame,
   iconGlyph,
-  prose,
   section,
   sectionTitle,
   textLink,
@@ -82,66 +82,69 @@ const links = [
   },
 ] as const;
 
+const contactLink =
+  "inline-flex min-h-11 items-center gap-2 text-[0.98rem] font-medium text-foreground transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground";
+
 export function SocialLinks() {
   return (
     <section
       id="connect"
-      className={section}
+      className={`${section} bg-beige`}
       aria-labelledby="social-heading"
     >
-      <div data-keep-clear>
-      <h2 id="social-heading" className={sectionTitle}>
-        Connect
-      </h2>
-      <p className={`${prose} mt-8 max-w-xl`}>
-        Say hello — I&apos;d love to connect. Open to new opportunities,
-        interesting projects and meaningful collaborations.
-      </p>
-      <ul className="mt-7 flex flex-wrap gap-3">
-        <li>
-          <a
-            href={linkedIn.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={btnSecondary}
-          >
-            <IconLinkedIn className={iconGlyph} />
-            {linkedIn.label}
-          </a>
-        </li>
-        {links.map(({ label, href, Icon }) => (
-          <li key={label}>
+      <div data-keep-clear className={frame}>
+        <h2 id="social-heading" className={sectionTitle}>
+          Connect
+        </h2>
+        <p
+          className={`${display} mt-6 max-w-[14em] text-[2.05rem] font-medium leading-[1.18] tracking-[-0.03em] text-foreground md:text-[2.7rem]`}
+        >
+          Say hello — I&apos;d love to connect. Open to new opportunities,
+          interesting projects and meaningful collaborations.
+        </p>
+        <ul className="mt-8 flex flex-col border-t border-foreground/15 sm:flex-row sm:flex-wrap sm:gap-x-8">
+          <li>
             <a
-              href={href}
+              href={linkedIn.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={btnSecondary}
+              className={contactLink}
             >
-              <Icon className={iconGlyph} />
-              {label}
+              <IconLinkedIn className={iconGlyph} />
+              {linkedIn.label}
             </a>
           </li>
-        ))}
-        <li>
-          <a
-            href="mailto:hello@mervinwong.xyz"
-            aria-label="Email Me at hello@mervinwong.xyz"
-            className={btnSecondary}
-          >
-            <IconEmail className={iconGlyph} />
-            Email Me
-          </a>
-        </li>
-      </ul>
-      <p className="mt-6">
+          {links.map(({ label, href, Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={contactLink}
+              >
+                <Icon className={iconGlyph} />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
         <a
-          href="/downloads/mervin-wong-resume.pdf"
-          download="Mervin-Wong-Resume.pdf"
-          className={`${textLink} inline-flex min-h-11 items-center`}
+          href="mailto:hello@mervinwong.xyz"
+          aria-label="Email Me at hello@mervinwong.xyz"
+          className={`${display} mt-8 inline-flex min-h-11 items-center gap-3 text-[1.65rem] tracking-[-0.02em] text-foreground underline decoration-foreground/25 decoration-1 underline-offset-[0.18em] transition-[color,text-decoration-color] duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground md:text-[2rem]`}
         >
-          Download Résumé
+          <IconEmail className="size-5 shrink-0" />
+          hello@mervinwong.xyz
         </a>
-      </p>
+        <p className="mt-5">
+          <a
+            href="/downloads/mervin-wong-resume.pdf"
+            download="Mervin-Wong-Resume.pdf"
+            className={`${textLink} inline-flex min-h-11 items-center`}
+          >
+            Download Résumé
+          </a>
+        </p>
       </div>
     </section>
   );

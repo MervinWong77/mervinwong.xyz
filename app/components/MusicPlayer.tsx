@@ -170,7 +170,7 @@ export function MusicPlayer() {
       </div>
 
       <div className="pointer-events-none">
-        <div data-keep-clear className="pointer-events-auto flex items-center gap-1 rounded-full border border-stone-300 bg-white p-1">
+        <div data-keep-clear className="pointer-events-auto flex items-center gap-1 rounded-md border border-line bg-ivory p-1">
           <button
             type="button"
             disabled={!playerReady}

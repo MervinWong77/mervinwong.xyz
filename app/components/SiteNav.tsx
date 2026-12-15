@@ -7,8 +7,8 @@ export function SiteNav() {
   const sections = navigationSections();
 
   return (
-    <nav aria-label="On this page">
-      <ul className="flex flex-wrap items-center gap-x-7 gap-y-0">
+    <nav aria-label="On this page" className="w-full min-w-0 lg:w-auto lg:flex-1">
+      <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5 lg:flex-nowrap lg:gap-x-6">
         {sections.map((section) => (
           <li key={section.id}>
             <a

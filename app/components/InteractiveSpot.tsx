@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useCallback, useState } from "react";
 import { RefreshCw, Sparkle } from "lucide-react";
-import { btnSecondary, iconGlyph, label, section, sectionTitle } from "./ui";
+import { btnSecondary, display, frame, iconGlyph, label, section, sectionTitle, support } from "./ui";
+
 const thoughts = [
   "The room felt quieter after the rain.",
   "Someone nearby was making coffee.",
@@ -81,79 +82,71 @@ export function InteractiveSpot() {
 
   const nextThought = useCallback(() => {
     setThoughtIndex((i) => pickNextIndex(i, thoughts.length));
-    setIllustrationIndex((i) =>
-      pickNextIndex(i, illustrations.length)
-    );
+    setIllustrationIndex((i) => pickNextIndex(i, illustrations.length));
   }, []);
 
   const thought = thoughts[thoughtIndex];
   const illustration = illustrations[illustrationIndex];
 
   return (
-    <section
-      id="corner"
-      className={section}
-      aria-labelledby="spot-heading"
-    >
-      <h2 id="spot-heading" className={sectionTitle}>
-        A little corner
-      </h2>
+    <section id="corner" className={section} aria-labelledby="spot-heading">
+      <div className={frame}>
+        <h2 id="spot-heading" className={sectionTitle}>
+          A little corner
+        </h2>
 
-      <div data-keep-clear className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
-        <div className="relative min-h-[205px] overflow-hidden rounded-2xl border border-stone-200/80 bg-white/50 p-6">
-          <div className="flex items-start justify-between gap-3">
-            <p className={label}>What&apos;s on my mind</p>
+        <div
+          data-keep-clear
+          className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-x-16"
+        >
+          <div>
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className={label}>What&apos;s on my mind</p>
+              <button type="button" onClick={nextThought} className={btnSecondary}>
+                <RefreshCw className={iconGlyph} aria-hidden />
+                Another thought
+              </button>
+            </div>
 
-            <button type="button" onClick={nextThought} className={btnSecondary}>
-              <RefreshCw className={iconGlyph} aria-hidden />
-              Another thought
-            </button>
-          </div>
-
-          <p
-            key={thoughtIndex}
-            className="animate-quote-in mt-4 max-w-[70%] text-lg leading-relaxed text-stone-800"
-          >
-            {thought}
-          </p>
-
-          <div
-            key={`${illustration}-${thoughtIndex}`}
-            className="animate-quote-in animate-corner-pixel-float pointer-events-none select-none absolute bottom-2 right-4 h-[125px] w-[125px] opacity-85"
-            aria-hidden
-          >
-            <Image
-              src={`/illustrations/little-corner/${illustration}`}
-              alt=""
-              width={125}
-              height={125}
-              className="h-[125px] w-[125px] select-none drop-shadow-[0_4px_10px_rgba(120,113,108,0.14)] [image-rendering:auto]"
-            />
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200/80 bg-white/50 p-6">
-          <p className={`${label} flex items-center gap-2`}>
-            <Sparkle
-              className="h-3.5 w-3.5 text-stone-500"
-              aria-hidden
-            />
-            Currently exploring
-          </p>
-
-          <ul className="mt-4 space-y-3">
-            {exploring.map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-2.5 text-stone-700"
+            <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <p
+                key={thoughtIndex}
+                className={`${display} animate-quote-in min-h-[4.5rem] max-w-[18ch] pb-1 text-[1.7rem] font-medium italic leading-[1.35] text-foreground md:text-[2rem]`}
               >
-                <span className="h-1 w-1 shrink-0 rounded-full bg-stone-400" />
-                <span className="text-sm leading-snug md:text-base">
+                {thought}
+              </p>
+              <div
+                key={`${illustration}-${thoughtIndex}`}
+                className="animate-quote-in animate-corner-pixel-float h-[112px] w-[112px] shrink-0"
+                aria-hidden
+              >
+                <Image
+                  src={`/illustrations/little-corner/${illustration}`}
+                  alt=""
+                  width={125}
+                  height={125}
+                  className="h-[112px] w-[112px] select-none object-contain"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <p className={`${label} flex items-center gap-2`}>
+              <Sparkle className="size-3.5 text-accent" aria-hidden />
+              Currently exploring
+            </p>
+            <ul className="mt-5">
+              {exploring.map((item) => (
+                <li
+                  key={item}
+                  className={`${support} border-b border-line py-3 text-base text-foreground/85 first:pt-0`}
+                >
                   {item}
-                </span>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

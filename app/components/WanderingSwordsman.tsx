@@ -33,10 +33,22 @@ type Box = {
 };
 
 const DOCK_METRICS: Metrics = { w: 148, h: 201, bubbleW: 176, bubbleH: 64 };
-const NARROW_DOCK_METRICS: Metrics = { w: 120, h: 150, bubbleW: 160, bubbleH: 58 };
+const NARROW_DOCK_METRICS: Metrics = { w: 84, h: 96, bubbleW: 148, bubbleH: 52 };
 
 function dockMetrics() {
   return window.innerWidth < 640 ? NARROW_DOCK_METRICS : DOCK_METRICS;
+}
+
+function laneMetrics(laneWidth: number): Metrics | null {
+  if (laneWidth < 96) return null;
+  const bubbleW = Math.min(176, Math.floor(laneWidth));
+  const w = Math.min(148, Math.max(84, bubbleW - 8));
+  return {
+    w,
+    h: Math.round(w * 1.36),
+    bubbleW,
+    bubbleH: bubbleW < 140 ? 74 : 62,
+  };
 }
 
 function footprint(pose: Pose, m: Metrics): Box {
@@ -92,7 +104,11 @@ function keepClearRects() {
 }
 
 function columnRect() {
-  return document.querySelector("[data-scroll-root] main")?.getBoundingClientRect() ?? null;
+  return (
+    document.querySelector("[data-content-column]")?.getBoundingClientRect() ??
+    document.querySelector("[data-scroll-root] main")?.getBoundingClientRect() ??
+    null
+  );
 }
 
 function musicFloor() {
@@ -104,6 +120,38 @@ function dockRect() {
   const dock = document.querySelector("[data-wander-dock]")?.getBoundingClientRect();
   if (!dock || dock.width < 140 || dock.height < 72) return null;
   return dock;
+}
+
+function collectMarginPoses(column: DOMRect, floor: number, blocks: DOMRect[]) {
+  const vw = window.innerWidth;
+  const edge = 24;
+  const lanes = [
+    { left: edge, right: column.left - 12 },
+    { left: column.right + 12, right: vw - edge },
+  ];
+  const laneWidth = Math.max(...lanes.map((lane) => lane.right - lane.left));
+  const metrics = laneMetrics(laneWidth);
+  if (!metrics) return { metrics: null, poses: [] as Pose[] };
+
+  const poses: Pose[] = [];
+  const ys: number[] = [];
+  for (let y = 18; y <= floor - metrics.h - 12; y += 92) ys.push(y);
+
+  for (const lane of lanes) {
+    const width = lane.right - lane.left;
+    const footW = Math.max(metrics.w, metrics.bubbleW);
+    if (width < footW) continue;
+    const x = lane.left + (width - footW) / 2 + (footW - metrics.w) / 2;
+    for (const y of ys) {
+      const pose = { x, y, bubble: "above" as const };
+      const box = footprint(pose, metrics);
+      if (!inViewport(box, vw, floor) || !outsideColumn(box, column)) continue;
+      if (hits(box, blocks, 6)) continue;
+      poses.push(pose);
+    }
+  }
+
+  return { metrics, poses };
 }
 
 function collectDockPoses(dock: DOMRect) {
@@ -225,22 +273,28 @@ export function WanderingSwordsman() {
     };
 
     const scene = () => {
+      const column = columnRect();
       const floor = musicFloor();
       const blocks = keepClearRects();
       const dock = dockRect();
-      const dockPoses = dock ? collectDockPoses(dock) : [];
+      const margin = column ? collectMarginPoses(column, floor, blocks) : null;
 
-      if (dockPoses.length) {
+      if (margin?.metrics && margin.poses.length) {
         return {
-          metrics: dockMetrics(),
-          poses: [dockPoses[0]],
+          metrics: margin.metrics,
+          poses: margin.poses,
           floor,
           blocks,
-          docked: true,
+          docked: false,
         };
       }
 
-      return { metrics: currentMetrics, poses: [] as Pose[], floor, blocks, docked: true };
+      const dockPoses = dock ? collectDockPoses(dock) : [];
+      if (dockPoses.length) {
+        return { metrics: dockMetrics(), poses: dockPoses, floor, blocks, docked: true };
+      }
+
+      return { metrics: currentMetrics, poses: [] as Pose[], floor, blocks, docked: false };
     };
 
     let speakTimer = 0;
@@ -458,12 +512,11 @@ export function WanderingSwordsman() {
             fill
             sizes="180px"
             priority={false}
-            className="object-contain object-bottom drop-shadow-[0_20px_30px_rgba(73,59,51,0.15)]"
+            className="object-contain object-bottom drop-shadow-[0_12px_18px_rgba(43,39,35,0.14)] [mask-image:linear-gradient(to_top,transparent_0%,#000_26%)]"
           />
-          <div className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-[#fbfaf9] via-[#fbfaf9]/40 to-transparent" />
         </div>
         <div
-          className={`absolute rounded-2xl border border-stone-200/85 bg-white/92 px-3 py-2 text-[11px] leading-relaxed text-stone-700 shadow-[0_14px_28px_-18px_rgba(28,25,23,0.32)] transition-opacity duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:text-xs ${
+          className={`absolute rounded-lg border border-line bg-ivory px-3 py-2 text-[11px] leading-relaxed text-foreground shadow-[0_14px_28px_-18px_rgba(43,39,35,0.4)] transition-opacity duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:text-xs ${
             speaking ? "opacity-100" : "opacity-0"
           }`}
           style={bubbleStyle(bubble, metrics)}

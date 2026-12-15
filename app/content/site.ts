@@ -33,21 +33,33 @@ export const selectedWork: SelectedWork[] = [
   {
     id: "wecloud",
     name: "WeCloud 2.0",
-    context: "System migration · Business workflows · Digital solutions",
-    summary:
-      "I was involved in system migration, business workflows, and digital solutions.",
+    context:
+      "Multi-Brand System Migration · Business Integration · Project Coordination",
+    summary: `Contributed to the migration from WC1.0 to WC2.0, bringing multiple brands and outlets together into a unified system and workflow.
+
+Worked across business and technical teams to gather requirements, understand existing operations, identify workflow improvements and document development tickets. Also coordinated communication between stakeholders, tracked project progress, tested features against business needs and supported the migration process.
+
+The project involved aligning different brand and outlet requirements while creating a more integrated approach to managing business operations.`,
   },
   {
     id: "havahr",
     name: "HavaHR",
-    context: "HR technology · Product development",
-    summary: "I was involved in HR technology and product development.",
+    context: "HR Technology · Product Development · Project Coordination",
+    summary: `Contributed to the development of HavaHR, a human resource management platform designed to support business HR operations.
+
+Worked across business and technical teams to understand HR requirements, identify operational needs, define product features, document requirements, coordinate development progress and test functionalities against business needs.
+
+The project involved translating HR processes and business requirements into practical digital solutions, supporting the development of a platform designed to simplify HR management.`,
   },
   {
     id: "other-projects",
     name: "Other Business & Digital Projects",
-    context: "Digital operations · Business integration",
-    summary: "I was involved in digital operations and business integration.",
+    context: "Website Development · E-Commerce · Business Integration",
+    summary: `Throughout my earlier experience, I was involved in coordinating various website development, e-commerce and digital business projects, working closely with clients, business partners and technical teams.
+
+My role focused on understanding business needs, connecting different parties, coordinating project requirements and supporting the development and integration of online business solutions.
+
+I was also involved in a Business Rejuvenation Program, supporting communication and business integration across multiple companies. These experiences strengthened my ability to bring people together, manage moving parts and turn business ideas into practical digital solutions.`,
   },
 ]
 
@@ -58,34 +70,34 @@ export const howIWork = {
     "A few things that shape the way I approach work and collaboration.",
   skills: [
     {
-      title: "Communication",
+      title: "Communication & Collaboration",
       description:
-        "Connecting people, aligning expectations and keeping everyone on the same page.",
+        "Connecting people, sharing ideas and keeping different teams aligned.",
     },
     {
       title: "Problem Solving",
       description:
-        "Breaking down complex challenges into practical solutions.",
+        "Understanding challenges, offering helpful advice and finding practical solutions.",
     },
     {
-      title: "Coordination",
+      title: "Business Understanding",
       description:
-        "Bringing different teams and stakeholders together to move things forward.",
+        "Looking beyond individual tasks to understand needs, priorities and the bigger picture.",
     },
     {
-      title: "Adaptability",
+      title: "Planning & Coordination",
       description:
-        "Adjusting to changing priorities, different people and new challenges.",
+        "Organising people, resources and activities to keep things moving forward.",
     },
     {
-      title: "Organisation",
+      title: "Adaptability & Learning",
       description:
-        "Making workflows, information and tasks easier to manage.",
+        "Embracing new challenges, exploring different tools and learning along the way.",
     },
     {
-      title: "Client Relations",
+      title: "Continuous Improvement",
       description:
-        "Understanding client needs and building productive working relationships.",
+        "Exploring better ways to work, improve processes and turn ideas into action.",
     },
   ],
 } as const

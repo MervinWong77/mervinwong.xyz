@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { About } from "./components/About";
-import { CinematicLandscapeVideo } from "./components/CinematicLandscapeVideo";
 import { Experience } from "./components/Experience";
 import { Experiment } from "./components/Experiment";
 import { Footer } from "./components/Footer";
@@ -55,7 +54,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative grid h-dvh grid-rows-[minmax(0,1fr)_auto] text-stone-900">
+    <div className="relative grid h-dvh grid-rows-[minmax(0,1fr)_auto] bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -63,10 +62,14 @@ export default function Home() {
         }}
       />
       <GradientBackdrop />
-      <div data-scroll-root className="relative min-h-0 overflow-y-auto scroll-smooth">
-        <main className="relative mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
+      <div data-scroll-root className="relative min-h-0 overflow-x-clip overflow-y-auto scroll-smooth">
+        <main className="relative">
+          <div
+            data-content-column
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-6xl -translate-x-1/2"
+            aria-hidden
+          />
           <Hero />
-          <CinematicLandscapeVideo />
           <About />
           <HowIWork />
           <Experience />
@@ -81,7 +84,7 @@ export default function Home() {
       <WanderingSwordsman />
       <div
         data-music-bar
-        className="relative z-40 flex flex-col gap-1 px-4 py-2 sm:flex-row sm:items-end sm:justify-between sm:px-6"
+        className="relative z-40 flex flex-col gap-1 border-t border-line bg-background px-4 py-2 sm:flex-row sm:items-end sm:justify-between sm:px-6"
       >
         <div
           className="relative h-24 w-full sm:w-[28rem]"

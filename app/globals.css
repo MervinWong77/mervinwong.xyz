@@ -1,83 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbfaf9;
-  --foreground: #1c1917;
-  --muted: #78716c;
-  --card: #ffffff;
-  --accent-warm: #fff0e8;
-  --accent-cool: #e8f2ff;
-  --accent-lilac: #f3edff;
+  --background: #f3eee4;
+  --foreground: #2b2723;
+  --muted: #534c45;
+  --line: #d4ccc0;
+  --accent: #8d4e3c;
+  --beige: #e6ddd0;
+  --ivory: #f7f3ec;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-beige: var(--beige);
+  --color-ivory: var(--ivory);
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-}
-
-@keyframes gentle-float {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(-14px) scale(1.02);
-  }
-}
-
-@keyframes soft-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  33% {
-    transform: translate(2%, -1%) rotate(0.5deg);
-  }
-  66% {
-    transform: translate(-1%, 2%) rotate(-0.5deg);
-  }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    filter: blur(5px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 
-.animate-gentle-float {
-  animation: gentle-float 9s ease-in-out infinite;
-}
-
-.animate-soft-drift {
-  animation: soft-drift 18s ease-in-out infinite;
-}
-
 .animate-fade-up {
-  animation: fade-up 0.7s ease-out forwards;
+  animation: fade-up 0.75s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @keyframes quote-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    filter: blur(3px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
+    filter: blur(0);
     transform: translateY(0);
   }
 }
 
 .animate-quote-in {
-  animation: quote-in 0.45s ease-out;
+  animation: quote-in 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @keyframes swordsman-float {
@@ -100,12 +77,12 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-1px);
+    transform: translateY(-6px);
   }
 }
 
 .animate-corner-pixel-float {
-  animation: corner-pixel-float 16s ease-in-out infinite;
+  animation: corner-pixel-float 5s ease-in-out infinite;
 }
 
 body {
@@ -115,29 +92,12 @@ body {
 }
 
 [data-scroll-root] {
-  scrollbar-color: #a8a29e transparent;
+  scrollbar-color: #c9bfb0 transparent;
 }
 
 ::selection {
-  background-color: rgb(254 215 170 / 0.45);
+  background-color: rgb(141 78 60 / 0.22);
   color: var(--foreground);
-}
-@keyframes cornerPixelFloat {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-corner-pixel-float {
-  animation: cornerPixelFloat 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,14 +106,12 @@ body {
   }
 
   .animate-fade-up,
-  .animate-gentle-float,
-  .animate-soft-drift,
   .animate-quote-in,
   .animate-swordsman-float,
-  .animate-corner-pixel-float,
-  .yunnan-reveal {
+  .animate-corner-pixel-float {
     animation: none !important;
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
   }

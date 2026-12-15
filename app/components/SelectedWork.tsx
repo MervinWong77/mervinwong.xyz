@@ -1,29 +1,59 @@
 import { selectedWork } from "../content/site"
-import { prose, projectTitle, section, sectionTitle, support } from "./ui"
+import { display, frame, prose, projectTitle, sectionTitle, support } from "./ui"
+
+function Paragraphs({ summary }: { summary: string }) {
+  return summary.split("\n\n").map((paragraph, index) => (
+    <p
+      key={paragraph}
+      className={index === 0 ? prose : `${support} max-w-[68ch]`}
+    >
+      {paragraph}
+    </p>
+  ))
+}
 
 export function SelectedWork() {
   if (selectedWork.length === 0) return null
 
   return (
-    <section id="work" className={section} aria-labelledby="work-heading">
-      <h2 id="work-heading" className={sectionTitle}>
-        Selected work
-      </h2>
-      <div data-keep-clear className="mt-8 border-t border-stone-200">
-        {selectedWork.map((project) => (
-          <article
-            key={project.id}
-            className="grid gap-2 border-b border-stone-200 py-6 md:grid-cols-12 md:items-baseline md:gap-10 md:py-7"
-          >
-            <h3 className={`${projectTitle} md:col-span-5`}>{project.name}</h3>
-            <div className="md:col-span-7">
-              <p className={support}>{project.context}</p>
-              {project.summary ? (
-                <p className={`${prose} mt-3`}>{project.summary}</p>
-              ) : null}
-            </div>
-          </article>
-        ))}
+    <section id="work" className="scroll-mt-8" aria-labelledby="work-heading">
+      <div className={`${frame} pt-10 md:pt-12`}>
+        <h2 id="work-heading" className={sectionTitle}>
+          Selected work
+        </h2>
+      </div>
+
+      <div className="mt-8 border-t border-line">
+        {selectedWork.map((project, index) => {
+          const number = String(index + 1).padStart(2, "0")
+
+          return (
+            <article key={project.id} className={index === 1 ? "bg-beige" : undefined}>
+              <div className={`${frame} border-b border-line py-8 md:py-10`}>
+                <div
+                  data-keep-clear
+                  className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-4 md:grid-cols-[3.5rem_minmax(16rem,24rem)_minmax(0,1fr)] md:items-start md:gap-x-8"
+                >
+                  <span
+                    className={`${display} text-lg tabular-nums text-accent md:pt-2 md:text-xl`}
+                    aria-hidden
+                  >
+                    {number}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className={index === 1 ? `${projectTitle} italic` : projectTitle}>
+                      {project.name}
+                    </h3>
+                    <p className={`${support} mt-2 text-balance`}>{project.context}</p>
+                  </div>
+                  <div className="col-start-2 max-w-[66ch] space-y-4 md:col-start-3">
+                    <Paragraphs summary={project.summary} />
+                  </div>
+                </div>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </section>
   )
