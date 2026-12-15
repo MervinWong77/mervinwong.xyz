@@ -32,7 +32,7 @@ type Box = {
   bottom: number;
 };
 
-const DOCK_METRICS: Metrics = { w: 148, h: 201, bubbleW: 176, bubbleH: 64 };
+const DOCK_METRICS: Metrics = { w: 72, h: 84, bubbleW: 168, bubbleH: 48 };
 const NARROW_DOCK_METRICS: Metrics = { w: 84, h: 96, bubbleW: 148, bubbleH: 52 };
 
 function dockMetrics() {
@@ -162,9 +162,15 @@ function collectDockPoses(dock: DOMRect) {
     bubble: "right",
   };
   const column = columnRect();
+  const bar = document.querySelector("[data-music-bar]")?.getBoundingClientRect();
   const bubbleRight = pose.x + m.w + 12 + m.bubbleW;
+  const bubbleTop = pose.y + m.h * 0.18;
   const narrow = window.innerWidth < 640;
-  const crossesCopy = !narrow && column ? bubbleRight > column.left - 12 : false;
+  const inBar = !!bar && bubbleTop >= bar.top - 2;
+  const crossesCopy =
+    !narrow && !inBar && column
+      ? bubbleRight > column.left - 12 && bubbleTop < column.bottom - 8
+      : false;
   if (crossesCopy || bubbleRight > Math.min(dock.right, window.innerWidth) - 8) {
     pose.bubble = "above";
   }
