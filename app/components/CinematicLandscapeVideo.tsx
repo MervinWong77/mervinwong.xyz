@@ -92,34 +92,32 @@ export function CinematicLandscapeVideo({
       aria-labelledby="yunnan-video-caption"
     >
       <figure data-keep-clear className="w-full min-w-0 max-w-full">
-        <div className="box-border w-full max-w-full border border-line bg-beige p-2 sm:p-3">
-          <div className="relative aspect-video w-full max-w-full overflow-hidden bg-foreground/10">
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full object-contain"
-              poster="/videos/yunnan-still.jpg"
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-label="Moments from Yunnan, China"
-              onPlay={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-            />
-            <button
-              type="button"
-              onClick={togglePlayback}
-              aria-pressed={playing}
-              aria-label={playing ? "Pause film" : "Play film"}
-              className={`${btnIcon} absolute bottom-3 right-3`}
-            >
-              {playing ? (
-                <Pause className={iconGlyph} strokeWidth={1.75} aria-hidden />
-              ) : (
-                <Play className={iconGlyph} strokeWidth={1.75} aria-hidden />
-              )}
-            </button>
-          </div>
+        <div className="relative aspect-video w-full max-w-full overflow-hidden rounded-2xl bg-foreground/10 shadow-[0_22px_44px_-24px_rgba(43,39,35,0.45)] ring-1 ring-foreground/10">
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            poster="/videos/yunnan-still.jpg"
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label="Moments from Yunnan, China"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-pressed={playing}
+            aria-label={playing ? "Pause film" : "Play film"}
+            className={`${btnIcon} absolute right-3 bottom-3 border-white/50 bg-ivory/88 backdrop-blur-md hover:bg-ivory`}
+          >
+            {playing ? (
+              <Pause className={iconGlyph} strokeWidth={1.75} aria-hidden />
+            ) : (
+              <Play className={iconGlyph} strokeWidth={1.75} aria-hidden />
+            )}
+          </button>
         </div>
         <figcaption
           id="yunnan-video-caption"
