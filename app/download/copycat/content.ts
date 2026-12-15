@@ -11,11 +11,11 @@ export function getCopyCatProduct() {
     shortDescription:
       "Exact duplicate finder for macOS — recover storage without losing the files that matter.",
     version: "0.1.0",
-    build: 3,
+    build: 4,
     platform: "macOS",
     minOs: "macOS 14 Sonoma",
     status: "Private beta",
-    releaseDateLabel: "November 25, 2026",
+    releaseDateLabel: "December 15, 2026",
     downloadUrl: artifact.href,
     downloadFilename: artifact.filename,
     fileSizeLabel: artifact.fileSizeLabel,
@@ -125,12 +125,22 @@ export const requirements = [
   { label: "Disk", value: "About 50 MB for the app" },
   {
     label: "Permissions",
-    value: "Folder access for the locations you choose to scan",
+    value: "Folder access for scans, and Full Disk Access when Clean measures app caches",
   },
   { label: "Network", value: "Not required — fully offline" },
 ] as const;
 
 export const changelog = [
+  {
+    version: "0.1.0",
+    date: "December 15, 2026",
+    title: "Build 4",
+    items: [
+      "Deep Clean can move Cursor and Visual Studio Code logs, Chrome’s pure caches, Sparkle installation caches, and the Google Updater download cache to Trash",
+      "Cursor or Visual Studio Code must be quit before their logs can be cleaned, and Chrome must be quit before its caches can be cleaned",
+      "Cookies, History, sessions, editor state, and every other storage detector stay out of direct cleanup",
+    ],
+  },
   {
     version: "0.1.0",
     date: "November 25, 2026",
@@ -169,7 +179,7 @@ export const faqs = [
   {
     question: "What do I need to grant access to?",
     answer:
-      "Only the folders or drives you choose to scan. CopyCat reads file contents to verify duplicates; it does not need full-disk access unless you point it at locations that require it.",
+      "Choose the folders or drives to scan for duplicates. Clean can measure app caches such as Chrome, Cursor, and updater folders after you grant Full Disk Access in System Settings.",
   },
   {
     question: "Which Macs are supported?",

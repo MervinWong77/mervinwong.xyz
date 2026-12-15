@@ -311,7 +311,7 @@ export default function CopyCatDownloadPage() {
             <div className="mt-10 space-y-8">
               {changelog.map((release) => (
                 <article
-                  key={release.version}
+                  key={`${release.version}-${release.date}`}
                   className="rounded-2xl border border-[var(--cc-border)] bg-[var(--cc-surface)]/50 p-7 sm:p-8"
                 >
                   <div className="flex flex-wrap items-baseline gap-3">
