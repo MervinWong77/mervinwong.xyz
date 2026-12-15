@@ -35,31 +35,31 @@ export const selectedWork: SelectedWork[] = [
     name: "WeCloud 2.0",
     context:
       "Multi-Brand System Migration · Business Integration · Project Coordination",
-    summary: `Contributed to the migration from WC1.0 to WC2.0, bringing multiple brands and outlets together into a unified system and workflow.
+    summary: `Coordinated the migration from WC1.0 to WC2.0, bringing multiple brands and outlets into one system and workflow.
 
-Worked across business and technical teams to gather requirements, understand existing operations, identify workflow improvements and document development tickets. Also coordinated communication between stakeholders, tracked project progress, tested features against business needs and supported the migration process.
+Brought business and technical teams together to gather requirements, read the existing operations, identify workflow improvements and write the development tickets. Kept stakeholders aligned, tracked progress and tested features against the business need through the migration.
 
-The project involved aligning different brand and outlet requirements while creating a more integrated approach to managing business operations.`,
+Aligned different brand and outlet requirements into a more integrated way of running the business.`,
   },
   {
     id: "havahr",
     name: "HavaHR",
     context: "HR Technology · Product Development · Project Coordination",
-    summary: `Contributed to the development of HavaHR, a human resource management platform designed to support business HR operations.
+    summary: `Defined and coordinated HavaHR, a human resource platform for day-to-day HR operations.
 
-Worked across business and technical teams to understand HR requirements, identify operational needs, define product features, document requirements, coordinate development progress and test functionalities against business needs.
+Worked with business and technical teams to set the requirements, shape the features, document the work, track development and test it against the business need.
 
-The project involved translating HR processes and business requirements into practical digital solutions, supporting the development of a platform designed to simplify HR management.`,
+Turned HR processes into a practical product for managing people operations.`,
   },
   {
     id: "other-projects",
     name: "Other Business & Digital Projects",
     context: "Website Development · E-Commerce · Business Integration",
-    summary: `Throughout my earlier experience, I was involved in coordinating various website development, e-commerce and digital business projects, working closely with clients, business partners and technical teams.
+    summary: `Coordinated website, e-commerce and digital business projects with clients, partners and technical teams.
 
-My role focused on understanding business needs, connecting different parties, coordinating project requirements and supporting the development and integration of online business solutions.
+Connected the parties, set the requirements, and kept development and integration on track.
 
-I was also involved in a Business Rejuvenation Program, supporting communication and business integration across multiple companies. These experiences strengthened my ability to bring people together, manage moving parts and turn business ideas into practical digital solutions.`,
+On a Business Rejuvenation Program, coordinated communication and business integration across multiple companies, bringing people together and turning business ideas into working digital solutions.`,
   },
 ]
 
@@ -77,7 +77,7 @@ export const howIWork = {
     {
       title: "Problem Solving",
       description:
-        "Understanding challenges, offering helpful advice and finding practical solutions.",
+        "Getting to the real constraint and choosing a practical way through it.",
     },
     {
       title: "Business Understanding",
@@ -90,9 +90,9 @@ export const howIWork = {
         "Organising people, resources and activities to keep things moving forward.",
     },
     {
-      title: "Adaptability & Learning",
+      title: "Adaptability",
       description:
-        "Embracing new challenges, exploring different tools and learning along the way.",
+        "Taking on new problems and using the right tools for the job.",
     },
     {
       title: "Continuous Improvement",
@@ -136,7 +136,7 @@ export const experiment = {
   label: "Personal experiments",
   paragraphs: [
     "CopyCat is a macOS utility I’m building to help users understand their storage, find duplicate files and safely reclaim disk space.",
-    "What began as a practical solution to my own storage challenges has become an ongoing exploration of product design, user experience and software development.",
+    "It started as a fix for my own storage problem. It is now a product I design and ship.",
   ],
   status: "Private beta",
   href: "/download/copycat",

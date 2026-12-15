@@ -16,33 +16,30 @@ export function About() {
               real life. You’ll usually find me somewhere between a good meal, a
               new city, a thriving plant, and whatever I fell into last week.
             </p>
-            <p
-              className={`${display} mt-8 pb-2 text-[2.2rem] font-medium italic leading-[1.18] tracking-[-0.03em] text-foreground md:text-[2.75rem]`}
-            >
-              Always curious.
-              <span className="mt-1 block text-accent">Keep exploring.</span>
-            </p>
           </div>
           <div data-keep-clear className={`${prose} space-y-5`}>
             <p>
-              I’m a versatile business professional with experience across
-              project management, business operations, client management and
-              digital solutions.
+              I work across project management, business operations, client
+              management and digital solutions.
             </p>
             <p>
-              I enjoy connecting people, understanding business needs and
-              bringing different teams together to solve problems and make
-              things happen. I’m naturally curious, adaptable and always eager
-              to learn, with an interest in finding practical ways to improve
-              how things work.
+              I bring the right people together, get clear on the business
+              need, and keep the work moving until it is done.
             </p>
             <p>
-              For me, good work is about more than completing tasks. It’s about
-              understanding the bigger picture, helping people move forward and
-              turning ideas into meaningful outcomes.
+              Good work is more than closing tasks. It is seeing the whole
+              picture, moving people forward, and turning an idea into
+              something that holds up.
             </p>
           </div>
         </div>
+        <p
+          data-keep-clear
+          className={`${display} mt-8 flex items-baseline justify-between gap-x-6 pb-1 text-[clamp(1.2rem,4.4vw,2.6rem)] font-medium italic leading-none tracking-[-0.03em] whitespace-nowrap text-foreground`}
+        >
+          <span>Always curious.</span>
+          <span className="text-accent">Keep exploring.</span>
+        </p>
       </div>
     </section>
   )
